@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-editorial",
+      "settings": {
+        "eyebrow": "Atelier Capsule — Edition 04",
+        "heading": "Quiet Architecture in Natural Fibers",
+        "cta_label": "Explore Collection",
+        "cta_link": "/collections/all"
+      }
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Curated Selection",
+        "title": "Signature Pieces",
+        "collection": "frontpage",
+        "products_to_show": 4
+      }
+    }
+  },
+  "order": ["hero", "featured"]
+}

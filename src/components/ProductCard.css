@@ -1,0 +1,204 @@
+.product-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.product-card-media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background-color: var(--bg-secondary);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.product-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  padding: 0.25rem 0.6rem;
+  background-color: rgba(11, 11, 12, 0.88);
+  border: 1px solid rgba(212, 180, 131, 0.45);
+  color: var(--accent-gold);
+  font-size: 0.5625rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.product-card-img-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.product-img-primary,
+.product-img-secondary {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow), opacity var(--transition-base);
+}
+
+.product-img-secondary {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.product-card:hover .product-img-primary {
+  transform: scale(1.03);
+}
+
+.product-card:hover .product-img-secondary {
+  opacity: 1;
+}
+
+.wishlist-toggle-btn {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: rgba(11, 11, 12, 0.82);
+  border: 1px solid rgba(212, 180, 131, 0.35);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  opacity: 0;
+  transition: transform var(--transition-fast), background-color var(--transition-fast),
+    opacity var(--transition-fast), color var(--transition-fast);
+}
+
+.product-card:hover .wishlist-toggle-btn,
+.wishlist-toggle-btn:focus-visible,
+.wishlist-toggle-btn.is-saved {
+  opacity: 1;
+}
+
+.wishlist-toggle-btn.is-saved {
+  color: var(--accent-gold);
+}
+
+.wishlist-toggle-btn:hover {
+  transform: scale(1.06);
+  background-color: var(--bg-dark);
+}
+
+.card-hover-bar {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.product-card:hover .card-hover-bar,
+.product-card:focus-within .card-hover-bar {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-sizes-preview {
+  text-align: center;
+  padding: 0.35rem 0.5rem;
+  background-color: rgba(17, 17, 17, 0.8);
+  backdrop-filter: blur(6px);
+  color: var(--text-inverse);
+  font-size: 0.625rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.quick-view-btn {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  background-color: rgba(11, 11, 12, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(212, 180, 131, 0.45);
+  color: var(--text-primary);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.quick-view-btn:hover {
+  background-color: var(--accent-gold);
+  color: var(--text-inverse);
+}
+
+@media (hover: none) {
+  .wishlist-toggle-btn {
+    opacity: 1;
+  }
+  .card-hover-bar {
+    display: none;
+  }
+}
+
+.product-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.product-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.product-card-category {
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.product-card-swatches {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.swatch-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid rgba(17, 17, 17, 0.18);
+}
+
+.product-card-title {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1.35;
+  transition: opacity var(--transition-fast);
+}
+
+.product-card-title:hover {
+  opacity: 0.68;
+}
+
+.product-card-price {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}

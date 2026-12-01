@@ -1,0 +1,40 @@
+<header class="lux-header">
+  <div class="lux-container lux-header-inner">
+    <nav aria-label="Main navigation">
+      <ul class="lux-nav">
+        {% for link in section.settings.menu.links %}
+          <li>
+            <a href="{{ link.url }}">{{ link.title }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <a href="{{ routes.root_url }}" class="lux-wordmark">
+      {{ shop.name | default: 'LUXORA' }}
+    </a>
+
+    <div style="display:flex;justify-content:flex-end;gap:1.5rem;">
+      <a href="{{ routes.search_url }}" style="font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;color:var(--lux-ink);">
+        Search
+      </a>
+      <a href="{{ routes.cart_url }}" style="font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;color:var(--lux-ink);">
+        Bag ({{ cart.item_count }})
+      </a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "LUXORA Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

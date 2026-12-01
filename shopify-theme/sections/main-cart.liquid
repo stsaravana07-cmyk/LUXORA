@@ -1,0 +1,64 @@
+<section style="padding:4rem 0;">
+  <div class="lux-container">
+    <h1 style="font-family:var(--lux-serif);font-size:2.75rem;font-weight:400;margin-bottom:2.5rem;">
+      Shopping Bag
+    </h1>
+
+    {% if cart.item_count == 0 %}
+      <p style="color:var(--lux-muted);margin-bottom:1.5rem;">Your shopping bag is currently empty.</p>
+      <a href="{{ routes.all_products_collection_url }}" class="lux-btn">Continue Shopping</a>
+    {% else %}
+      <form action="{{ routes.cart_url }}" method="post" novalidate>
+        <div style="display:flex;flex-direction:column;gap:1.5rem;border-top:1px solid var(--lux-ink);">
+          {% for item in cart.items %}
+            <div style="display:grid;grid-template-columns:100px 1fr auto auto;gap:1.5rem;align-items:center;padding:1.5rem 0;border-bottom:1px solid var(--lux-border);">
+              <img
+                src="{{ item.image | image_url: width: 300 }}"
+                alt="{{ item.title | escape }}"
+                style="width:100px;aspect-ratio:3/4;object-fit:cover;background:var(--lux-beige);"
+              >
+              <div>
+                <a href="{{ item.url }}" style="text-decoration:none;color:inherit;font-weight:500;">
+                  {{ item.product.title }}
+                </a>
+                {% unless item.variant.title == 'Default Title' %}
+                  <p style="font-size:0.8125rem;color:var(--lux-muted);">{{ item.variant.title }}</p>
+                {% endunless %}
+              </div>
+              <input
+                type="number"
+                name="updates[]"
+                value="{{ item.quantity }}"
+                min="0"
+                aria-label="Quantity for {{ item.title }}"
+                style="width:64px;padding:0.5rem;border:1px solid var(--lux-border);text-align:center;"
+              >
+              <span style="font-weight:500;">{{ item.final_line_price | money }}</span>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2rem;flex-wrap:wrap;gap:1rem;">
+          <button type="submit" name="update" class="lux-btn" style="background:transparent;color:var(--lux-ink);">
+            Update Bag
+          </button>
+          <div style="display:flex;align-items:center;gap:2rem;">
+            <span style="font-family:var(--lux-serif);font-size:1.5rem;">
+              Subtotal: {{ cart.total_price | money }}
+            </span>
+            <button type="submit" name="checkout" class="lux-btn">
+              Proceed to Checkout
+            </button>
+          </div>
+        </div>
+      </form>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shopping Cart",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,22 @@
+<article class="lux-product-card">
+  <a href="{{ product.url }}" style="text-decoration:none;color:inherit;display:block;">
+    <div class="lux-card-img">
+      {% if product.featured_image %}
+        <img
+          src="{{ product.featured_image | image_url: width: 900 }}"
+          alt="{{ product.featured_image.alt | default: product.title | escape }}"
+          loading="lazy"
+        >
+      {% endif %}
+    </div>
+    <p style="font-size:0.6875rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--lux-muted);margin-bottom:0.25rem;">
+      {{ product.type }}
+    </p>
+    <h3 style="font-size:0.9375rem;font-weight:400;margin-bottom:0.25rem;">
+      {{ product.title }}
+    </h3>
+    <p style="font-size:0.875rem;color:var(--lux-muted);">
+      {{ product.price | money }}
+    </p>
+  </a>
+</article>

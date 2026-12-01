@@ -1,0 +1,105 @@
+:root {
+  --lux-bg: #faf9f6;
+  --lux-beige: #f3efea;
+  --lux-ink: #111111;
+  --lux-muted: #5c5852;
+  --lux-border: #e5e0d8;
+  --lux-serif: 'Cormorant Garamond', Georgia, serif;
+  --lux-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.luxora-body {
+  background-color: var(--lux-bg);
+  color: var(--lux-ink);
+  font-family: var(--lux-sans);
+  line-height: 1.6;
+}
+
+.lux-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+}
+
+.lux-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250, 249, 246, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--lux-border);
+}
+
+.lux-header-inner {
+  height: 72px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.lux-nav {
+  display: flex;
+  gap: 1.75rem;
+  list-style: none;
+}
+
+.lux-nav a {
+  text-decoration: none;
+  color: var(--lux-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.lux-wordmark {
+  font-family: var(--lux-serif);
+  font-size: 1.65rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--lux-ink);
+}
+
+.lux-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem 1.5rem;
+}
+
+.lux-card-img {
+  aspect-ratio: 3 / 4;
+  background: var(--lux-beige);
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.lux-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lux-btn {
+  display: inline-block;
+  padding: 0.9rem 2rem;
+  background: var(--lux-ink);
+  color: var(--lux-bg);
+  border: 1px solid var(--lux-ink);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .lux-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

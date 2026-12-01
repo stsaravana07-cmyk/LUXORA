@@ -1,0 +1,33 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "LUXORA Atelier",
+    "theme_version": "1.0.0",
+    "theme_author": "LUXORA Engineering",
+    "theme_documentation_url": "https://github.com/your-org/luxora",
+    "theme_support_url": "https://luxora.example/contact"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Ivory Background",
+        "default": "#FAF9F6"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Obsidian Text",
+        "default": "#111111"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Desert Sand Accent",
+        "default": "#D8CFC2"
+      }
+    ]
+  }
+]

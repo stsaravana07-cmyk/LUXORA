@@ -1,0 +1,65 @@
+<section style="padding:5rem 0;">
+  <div class="lux-container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem;">
+      <div>
+        <p style="font-size:0.6875rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--lux-muted);margin-bottom:0.4rem;">
+          {{ section.settings.eyebrow }}
+        </p>
+        <h2 style="font-family:var(--lux-serif);font-size:2.5rem;font-weight:400;">
+          {{ section.settings.title }}
+        </h2>
+      </div>
+      {% if section.settings.collection != blank %}
+        <a href="{{ section.settings.collection.url }}" class="lux-btn" style="background:transparent;color:var(--lux-ink);">
+          View All
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="lux-grid">
+      {% assign target_collection = collections[section.settings.collection] %}
+      {% for product in target_collection.products limit: section.settings.products_to_show %}
+        {% render 'product-card', product: product %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Curated Selection"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Signature Pieces"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 2,
+      "default": 4,
+      "label": "Maximum products to show"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collection"
+    }
+  ]
+}
+{% endschema %}
