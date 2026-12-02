@@ -46,7 +46,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  padding: 2.5rem;
+  padding: clamp(1.35rem, 4vw, 2.5rem);
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
 }
@@ -61,5 +61,11 @@
 @media (max-width: 860px) {
   .about-narrative {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-cta-band .btn {
+    width: 100%;
   }
 }

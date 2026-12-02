@@ -111,6 +111,17 @@ button {
     border-color var(--transition-base), opacity var(--transition-fast);
   border: 1px solid transparent;
   white-space: nowrap;
+  max-width: 100%;
+}
+
+@media (max-width: 480px) {
+  .btn {
+    padding: 0.8rem 1.15rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    white-space: normal;
+    text-align: center;
+  }
 }
 
 .btn-primary {
